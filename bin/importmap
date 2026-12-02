@@ -2,6 +2,3 @@
 
 require_relative "../config/application"
 require "importmap/commands"
-
-
-pin "site", to: "site.js"
