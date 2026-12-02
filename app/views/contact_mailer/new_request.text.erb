@@ -1,0 +1,11 @@
+Neue Kontaktanfrage über die Website
+
+Name:      <%= @contact_request.full_name %>
+E-Mail:    <%= @contact_request.email %>
+Leistung:  <%= @contact_request.category %>
+Datum:     <%= @contact_request.event_date ? l(@contact_request.event_date, format: :long) : "–" %>
+Location:  <%= @contact_request.location.presence || "–" %>
+Eingang:   <%= l @contact_request.created_at, format: :long %>
+
+Nachricht:
+<%= @contact_request.message %>

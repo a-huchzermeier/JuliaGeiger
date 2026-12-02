@@ -1,0 +1,36 @@
+# Deutsche Texte für Fehlermeldungen des Kontaktformulars
+en:
+  activerecord:
+    attributes:
+      contact_request:
+        first_name: "Vorname"
+        last_name: "Nachname"
+        email: "E-Mail-Adresse"
+        email_confirmation: "Bestätigung der E-Mail-Adresse"
+        category: "Leistung"
+        event_date: "Datum"
+        location: "Location"
+        message: "Nachricht"
+    errors:
+      models:
+        contact_request:
+          attributes:
+            first_name:
+              blank: "darf nicht leer sein"
+              too_long: "ist zu lang"
+            last_name:
+              blank: "darf nicht leer sein"
+              too_long: "ist zu lang"
+            email:
+              blank: "darf nicht leer sein"
+              invalid: "ist ungültig"
+            email_confirmation:
+              blank: "darf nicht leer sein"
+              confirmation: "stimmt nicht mit der E-Mail-Adresse überein"
+            category:
+              inclusion: "bitte auswählen"
+            location:
+              too_long: "ist zu lang"
+            message:
+              blank: "darf nicht leer sein"
+              too_long: "ist zu lang (maximal 5000 Zeichen)"

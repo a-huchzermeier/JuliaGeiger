@@ -1,0 +1,110 @@
+<% content_for :title, "Kontakt – Julia Geiger" %>
+
+<header class="solid">
+  <%= link_to root_path, class: "logo" do %>Julia Geiger<small>PHOTOGRAPHY</small><% end %>
+  <nav id="main-nav">
+    <%= link_to "über mich", about_path %>
+    <%= link_to "angebot", "#" %>
+    <%= link_to "galerie", "#" %>
+    <%= link_to "FAQ", "#" %>
+    <%= link_to "kontakt", contact_path %>
+  </nav>
+  <button class="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+</header>
+
+<main class="contact-page">
+  <div class="contact-page__intro">
+    <p class="about-eyebrow">Kontakt</p>
+    <h1>Erzähl mir von <em>deinem Moment</em></h1>
+    <p>Füll das Formular aus und ich melde mich innerhalb von zwei Tagen bei dir.</p>
+  </div>
+
+  <% if notice %>
+    <p class="form-notice" role="status"><%= notice %></p>
+  <% end %>
+
+  <%= form_with model: @contact_request, url: contact_path, class: "contact-form" do |f| %>
+    <% if @contact_request.errors.any? %>
+      <div class="form-errors" role="alert">
+        <p>Bitte prüfe deine Angaben:</p>
+        <ul>
+          <% @contact_request.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-row">
+      <div class="field">
+        <%= f.label :first_name, "Vorname" %>
+        <%= f.text_field :first_name, required: true, autocomplete: "given-name" %>
+      </div>
+      <div class="field">
+        <%= f.label :last_name, "Nachname" %>
+        <%= f.text_field :last_name, required: true, autocomplete: "family-name" %>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <%= f.label :email, "E-Mail-Adresse" %>
+        <%= f.email_field :email, required: true, autocomplete: "email" %>
+      </div>
+      <div class="field">
+        <%= f.label :email_confirmation, "E-Mail-Adresse bestätigen" %>
+        <%= f.email_field :email_confirmation, required: true, autocomplete: "off" %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= f.label :category, "Worum geht es?" %>
+      <%= f.select :category, ContactRequest::CATEGORIES, { prompt: "Bitte auswählen" }, required: true %>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <%= f.label :event_date, "Datum" %>
+        <%= f.date_field :event_date, min: Date.current %>
+      </div>
+      <div class="field">
+        <%= f.label :location, "Location" %>
+        <%= f.text_field :location, maxlength: 200, placeholder: "z. B. Schloss Elmau, München" %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= f.label :message, "Deine Nachricht" %>
+      <%= f.text_area :message, rows: 8, required: true, maxlength: 5000,
+            placeholder: "Erzähl mir, was dir besonders wichtig ist …" %>
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="website">Website</label>
+      <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <%= f.submit "SENDE KONTAKTANFRAGE", class: "btn" %>
+  <% end %>
+</main>
+
+<footer>
+  <%= link_to "Julia Geiger", root_path, class: "logo" %>
+  <span>Mit Sitz in München</span>
+  <nav><a href="https://www.instagram.com/julia_geiger_fotografie">Instagram</a> &nbsp; <a href="#">Datenschutz</a> &nbsp; <a href="#">Impressum</a></nav>
+</footer>
+
+<script>
+  (function () {
+    var header = document.querySelector('header');
+    var menu = document.querySelector('.menu');
+    if (!header || !menu) return;
+    function setMenu(open) {
+      header.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', open);
+      menu.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    }
+    menu.addEventListener('click', function () { setMenu(!header.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  })();
+</script>

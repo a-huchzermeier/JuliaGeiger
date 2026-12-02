@@ -1,0 +1,422 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+
+:root{
+  --ivory:#F8F3EB; --sand: ; --sagebg:#6f7658; --sagedeep:#5f6549; --umber:#2b2521; --taupe:#7d6f61; --sage:#7b7f63; --line:rgba(43,37,33,.18);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --t1:#8b7a68; --t2:#c9bba6; --t3:#4a3f37; --t4:#a99b86;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ivory:#1f1b18;--sand:#383129;--umber:#efe9df;--taupe:#b3a592;--sage:#a3a784;--sagebg:#4a5039;--sagedeep:#a3a784;--line:rgba(239,233,223,.2)}}
+:root[data-theme="dark"]{--ivory:#1f1b18;--sand:#383129;--umber:#efe9df;--taupe:#b3a592;--sage:#a3a784;--sagebg:#4a5039;--sagedeep:#a3a784;--line:rgba(239,233,223,.2)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--ivory);color:var(--umber);font-family:var(--sans);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sage);outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.1;margin:0}
+p{margin:0 0 1em;max-width:46ch}
+
+
+.ph{position:relative;background-size:cover;background-position:center;overflow:hidden}
+.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.18),transparent 55%),radial-gradient(ellipse at 80% 100%,rgba(0,0,0,.28),transparent 60%)}
+.ph span{position:absolute;left:14px;bottom:12px;z-index:1;font:italic 300 15px var(--serif);color:rgba(255,255,255,.8);letter-spacing:.02em}
+
+/* header */
+header{position:fixed;transition:background .4s,color .4s,padding .4s;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:clamp(20px,3vw,34px) clamp(20px,5vw,64px);color:#f6f1e8;}
+.logo{font:400 clamp(20px,2vw,26px)/1 var(--serif);letter-spacing:.14em;text-align:left}
+.logo small{display:block;font:300 10px var(--sans);letter-spacing:.34em;margin-top:6px;opacity:.8}
+nav{display:flex;gap:clamp(16px,2.6vw,38px);font-size:12px;letter-spacing:.22em}
+nav a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+nav a:hover{border-color:currentColor}
+@media(max-width:760px){nav a:not(:last-child){display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(100vh,100vh);display:grid;place-items:center;text-align:center;color:#f6f1e8;--a:#6b5a4a;--b:#1c1613}
+.hero.ph::after{background:linear-gradient(180deg,rgba(20,14,10,.35),rgba(20,14,10,.15) 40%,rgba(20,14,10,.6))}
+.big-picture .hero.ph::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.4) 40%,rgba(0,0,0,.7))}
+.hero .in{position:relative;z-index:2;padding:0 24px}
+.hero h1{font-size:clamp(44px,8vw,112px);font-weight:300;letter-spacing:.01em}
+.hero h1 em{font-weight:300}
+.hero p{margin:22px auto 34px;font-size:15px;letter-spacing:.06em;max-width:40ch;opacity:.92}
+.btn{display:inline-block;padding:15px 34px;border:1px solid currentColor;font-size:12px;letter-spacing:.24em;transition:background .35s,color .35s}
+.hero .btn:hover{background:#f6f1e8;color:#2b2521}
+.hero .scroll{position:absolute;bottom:26px;left:50%;width:1px;height:54px;background:linear-gradient(#f6f1e8,transparent);z-index:2;animation:drop 2.6s ease-in-out infinite;transform-origin:top}
+@keyframes drop{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* collage */
+/* --gap ist der EINE Abstand zwischen allen Textfeldern und Fotos */
+.collage{--gap:clamp(22px,2.8vw,40px);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);max-width:1280px;margin:0 auto;padding:clamp(70px,10vw,150px) clamp(18px,4vw,56px)}
+.block{background:var(--sand);padding:clamp(24px,3.4vw,48px);align-self:start}
+.block h2{font-size:clamp(28px,3.4vw,46px);letter-spacing:.03em;margin-bottom:22px;color:#5E6952}
+.block h2 em{font-style:italic}
+.block p{font-size:14.5px}
+.collage .block{align-self:stretch}
+/* Oben: zwei Spalten. Links Text + hohes Bild, rechts hohes Bild + Querformat.
+   Die rechte Spalte startet höher (versetzt); das Querformat füllt den Rest,
+   damit beide Spalten unten bündig enden. */
+.collage-col{display:flex;flex-direction:column;gap:var(--gap);grid-row:1}
+/* Lockerheit entsteht nur an den AUSSENkanten (Einrückungen, unterschiedliche
+   Größen) – die Abstände zwischen den Elementen bleiben überall --gap. */
+.collage-col--left{grid-column:1/7;padding-top:clamp(40px,7vw,110px)}
+.collage-col--right{grid-column:7/13}
+.c1{margin-right:clamp(0px,3vw,44px)}
+.c2{aspect-ratio:4/5}
+.c3{aspect-ratio:3/4;margin-left:clamp(0px,7vw,96px)}
+.c4{flex:1;min-height:160px;margin-right:clamp(0px,6vw,84px)}
+/* Mitte: kleines Bild links (etwas eingerückt), Text rechts – gleich hoch */
+.c6{grid-column:1/5;grid-row:2;min-height:clamp(220px,26vw,340px);margin-left:clamp(0px,4vw,56px)}
+.c5{grid-column:5/12;grid-row:2}
+/* Unten: drei Hochformate in verschiedenen Größen, oben bündig,
+   unten frei auslaufend – das größte in der Mitte als Anker */
+.c7,.c8,.c9{grid-row:3;align-self:start}
+.c7{grid-column:1/5;aspect-ratio:4/5}
+.c8{grid-column:5/10;aspect-ratio:3/4}
+.c9{grid-column:10/13;aspect-ratio:2/3;margin-right:clamp(0px,2vw,28px)}
+@media(max-width:760px){
+  .collage{display:flex;flex-direction:column;gap:var(--gap)}
+  .collage-col{display:contents}
+  .collage .block,.collage .ph{margin:0}.ph{aspect-ratio:4/5}
+  .c1{order:1}.c2{order:2}.c3{order:3}.c4{order:4;flex:none}.c5{order:5}.c6{order:6}.c7{order:7}.c8{order:8}.c9{order:9}
+  .collage .c3,.collage .c7,.collage .c9{width:78%;align-self:flex-start}
+  .collage .c2,.collage .c6,.collage .c8{width:84%;align-self:flex-end}
+  .collage .c1,.collage .c4,.collage .c5{align-self:stretch}
+  .c4{aspect-ratio:3/2}
+}
+
+/* approach */
+.words{text-align:center;padding:clamp(70px,10vw,140px) 24px;border-top:1px solid var(--line)}
+.words h2{font-size:clamp(30px,5vw,64px);max-width:20ch;margin:0 auto 28px}
+.words p{margin:0 auto;font-size:15px}
+
+/* story steps */
+.steps{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,56px) clamp(70px,9vw,130px);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(24px,4vw,56px)}
+.steps div{border-top:1px solid var(--sagedeep);padding-top:22px}
+.steps h3{font-size:26px;margin-bottom:10px}
+.steps p{font-size:14px;color:var(--taupe)}
+
+/* quote */
+.quote{background:#7D8C6D;color:#fff;padding:clamp(70px,9vw,130px) 24px;text-align:center}
+.quote blockquote{margin:0 auto;max-width:30ch;font:italic 300 clamp(26px,3.8vw,48px)/1.25 var(--serif)}
+.quote cite{display:block;margin-top:28px;font:300 13px var(--sans);letter-spacing:.2em;font-style:normal;}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;max-width:1280px;margin:0 auto;gap:clamp(24px,5vw,80px);padding:clamp(70px,10vw,140px) clamp(18px,4vw,56px);align-items:center}
+.contact .ph{aspect-ratio:4/5;--a:#f1eee6;--b:#8f9677}
+.contact h2{font-size:clamp(36px,5vw,68px);margin-bottom:22px;color:#5E6952}
+.contact .btn{margin-top:14px;background:#7D8C6D;border-color:#7D8C6D;color:#fff}
+.contact .btn:hover{background:#5E6952;border-color:#5E6952;color:#fff}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:34px clamp(18px,5vw,64px);display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:13px;color:var(--taupe);letter-spacing:.06em}
+footer .logo{color:var(--umber);font-size:20px}
+footer nav{font-size:12px}
+@media(max-width:760px){footer nav a:not(:last-child){display:inline-block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .scroll{animation:none}}
+
+/* header: solid after scrolling + mobile menu (controlled by script.js) */
+header{padding-top:calc(clamp(20px,3vw,34px) + env(safe-area-inset-top,0px))}
+header.solid,header.open{background:var(--ivory);color:var(--umber);box-shadow:0 1px 0 var(--line)}
+.menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;padding:0;cursor:pointer;position:relative}
+.menu span{position:absolute;left:11px;right:11px;height:1px;background:currentColor;transition:transform .3s,top .3s}
+.menu span:first-child{top:18px}.menu span:last-child{top:26px}
+header.open .menu span:first-child{top:22px;transform:rotate(45deg)}
+header.open .menu span:last-child{top:22px;transform:rotate(-45deg)}
+@media(max-width:760px){
+  .menu{display:block}
+  header nav{display:none}
+  header.open nav{display:flex;flex-direction:column;gap:6px;position:absolute;top:100%;left:0;right:0;background:var(--ivory);color:var(--umber);padding:12px clamp(20px,5vw,64px) 28px;box-shadow:0 1px 0 var(--line)}
+  header.open nav a{display:block;padding:12px 0;font-size:13px}
+}
+
+.big-picture {
+  height: 100vh;
+  width: 100%;
+  margin: 0px;
+}
+
+.julia {
+  background-image: url("assets/julia.jpg");
+}
+
+html {
+    scroll-behavior: smooth;
+  }
+
+  #backToTop {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  }
+
+  #backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  #backToTop:hover {
+    background: #444;
+  }
+
+
+
+  /* ===== About page ===== */
+
+/* Header-Bereich: dunkler Hintergrund, damit der (helle) Header lesbar ist.
+   Falls dein Header schon eigene Farben hat, kannst du das anpassen. */
+.about-top {
+  background: #1a1a1a;
+  min-height: 0;
+}
+
+.about-intro,
+.about-reasons,
+.about-approach,
+.about-cta {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.about-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin: 0 0 12px;
+}
+
+/* Intro */
+.about-intro {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+  padding-top: 120px;
+}
+
+.about-intro h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 24px;
+  color: #5E6952;
+}
+
+.about-intro h1 em {
+  font-style: italic;
+}
+
+.about-lead {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  margin-bottom: 24px;
+}
+
+.about-intro p {
+  line-height: 1.75;
+}
+
+.about-intro__image {
+  position: relative;
+  min-height: 520px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 4px;
+}
+
+/* Reasons */
+.about-reasons h2,
+.about-approach h2,
+.about-cta h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 32px;
+}
+
+.about-reasons h2,
+.about-approach h2,
+.about-cta h2 {
+  color: #5E6952;
+}
+
+.about-reasons__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.about-card {
+  padding: 32px 28px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.about-card__num {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 2rem;
+  opacity: 0.4;
+  margin-bottom: 12px;
+}
+
+.about-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin: 0 0 12px;
+}
+
+.about-card p {
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Image strip */
+.about-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.about-strip .ph {
+  position: relative;
+  min-height: 420px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Approach */
+.about-approach {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.about-approach p {
+  line-height: 1.75;
+}
+
+.about-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-facts li {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.about-facts strong {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+/* CTA */
+.about-cta {
+  text-align: center;
+}
+
+.about-cta p {
+  margin: 0 auto 28px;
+}
+
+.about-cta .btn {
+  background: #7D8C6D;
+  border-color: #7D8C6D;
+  color: #fff;
+}
+
+.about-cta .btn:hover {
+  background: #5E6952;
+  border-color: #5E6952;
+  color: #fff;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .about-intro,
+  .about-approach {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-intro__image {
+    min-height: 380px;
+    order: -1;
+  }
+
+  .about-reasons__grid,
+  .about-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .about-strip .ph {
+    min-height: 300px;
+  }
+}
+
+/* ---------- Kontaktseite ---------- */
+.contact-page{max-width:760px;margin:0 auto;padding:clamp(130px,16vw,190px) clamp(18px,4vw,56px) clamp(70px,10vw,120px)}
+.contact-page__intro h1{font-size:clamp(28px,3.4vw,46px);letter-spacing:.03em;margin-bottom:22px;color:#5E6952}
+.contact-page__intro h1 em{font-style:italic}
+.contact-page__intro p:last-child{color:var(--taupe);margin:0 0 40px}
+.contact-form{display:grid;gap:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:640px){.form-row{grid-template-columns:1fr}}
+.field{display:grid;gap:8px}
+.field label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe)}
+.field input,.field select,.field textarea{font:300 16px/1.5 var(--sans);color:var(--umber);background:transparent;border:1px solid var(--line);border-radius:0;padding:12px 14px;width:100%;box-sizing:border-box;transition:border-color .3s}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.field select option{background:var(--ivory);color:var(--umber)}
+.field textarea{resize:vertical;min-height:180px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sagedeep)}
+.field_with_errors{display:contents}
+.field_with_errors input,.field_with_errors select,.field_with_errors textarea{border-color:#a5432f}
+.contact-form .btn{justify-self:start;background:#7D8C6D;border-color:#7D8C6D;color:#fff;font-family:var(--sans);cursor:pointer;margin-top:8px}
+.contact-form .btn:hover{background:#5E6952;border-color:#5E6952;color:#fff}
+.form-errors{border:1px solid #a5432f;color:#a5432f;padding:16px 20px;font-size:14px}
+.form-errors p{margin:0 0 6px}
+.form-errors ul{margin:0;padding-left:18px}
+.form-notice{background:var(--sand);padding:16px 20px;margin:0 0 32px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

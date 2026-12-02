@@ -1,0 +1,11 @@
+<h2>Neue Kontaktanfrage über die Website</h2>
+<table cellpadding="4">
+  <tr><td><strong>Name</strong></td><td><%= @contact_request.full_name %></td></tr>
+  <tr><td><strong>E-Mail</strong></td><td><%= mail_to @contact_request.email %></td></tr>
+  <tr><td><strong>Leistung</strong></td><td><%= @contact_request.category %></td></tr>
+  <tr><td><strong>Datum</strong></td><td><%= @contact_request.event_date ? l(@contact_request.event_date, format: :long) : "–" %></td></tr>
+  <tr><td><strong>Location</strong></td><td><%= @contact_request.location.presence || "–" %></td></tr>
+  <tr><td><strong>Eingang</strong></td><td><%= l @contact_request.created_at, format: :long %></td></tr>
+</table>
+<h3>Nachricht</h3>
+<p><%= simple_format @contact_request.message %></p>

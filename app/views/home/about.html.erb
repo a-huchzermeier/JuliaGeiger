@@ -1,0 +1,119 @@
+
+<div class="big-picture about-top">
+  <section class="hero ph" style="background-image: url('<%= image_path('picture_rain.jpg') %>')">
+  <header>
+    <%= link_to root_path, class: "logo" do %>Julia Geiger<small>PHOTOGRAPHY</small><% end %>
+    <nav id="main-nav">
+      <%= link_to "über mich", about_path %>
+      <%= link_to "angebot", "#" %>
+      <%= link_to "galerie", "#" %>
+      <%= link_to "FAQ", "#" %>
+      <%= link_to "kontakt", contact_path %>
+    </nav>
+    <button class="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+  </section>
+  </header>
+
+</div>
+
+<main id="top">
+
+  <!-- Intro -->
+  <section class="about-intro">
+    <div class="about-intro__text">
+      <p class="about-eyebrow">Über mich</p>
+      <h1>Warum ich die <em>Fotografie</em> liebe</h1>
+      <p class="about-lead">
+        Weil ein Foto das Einzige ist, mit dem man einen Moment noch in den Händen halten kann, lange nachdem er vergangen ist.
+      </p>
+      <p>
+        Hallo, ich bin Julia. Ich bin Hochzeitsfotografin in München und sehe die Welt durch die Linse, solange ich denken kann. Was als Neugier begann, ist zu meiner Art geworden, auf Menschen, auf Licht und auf die kleinen Dinge zu achten, die sonst oft übersehen werden.
+      </p>
+      <p>
+        An eurem Hochzeitstag bin ich die Ruhige im Hintergrund. Meine Aufgabe ist es, das zu sehen, woran ihr euch erinnern wollt: die zitternden Hände vor dem Eheversprechen, das Lachen, das niemand geplant hat, den Blick zwischen euch beiden, wenn alle anderen beschäftigt sind.
+      </p>
+    </div>
+    <div class="ph about-intro__image" style="background-image: url('<%= image_path('julia.jpg') %>')">
+      <span>Julia Geiger</span>
+    </div>
+  </section>
+
+  <!-- Reasons -->
+  <section class="about-reasons" aria-label="Warum ich die Fotografie liebe">
+    <h2>Drei Gründe, warum ich immer wieder zur Kamera greife</h2>
+
+    <div class="about-reasons__grid">
+      <article class="about-card">
+        <span class="about-card__num">01</span>
+        <h3>Sie macht mich aufmerksam</h3>
+        <p>
+          Fotografie entschleunigt mich. Wenn ich nach dem Licht, der Geste und der richtigen Sekunde suche, bin ich ganz im Moment. Es ist die beste Art, die ich kenne, Menschen wirklich zu sehen.
+        </p>
+      </article>
+
+      <article class="about-card">
+        <span class="about-card__num">02</span>
+        <h3>Sie bewahrt, was die Zeit mitnimmt</h3>
+        <p>
+          Tage vergehen schnell, Hochzeiten noch schneller. Ein Foto ist ein Versprechen, dass ihr in zehn, zwanzig, fünfzig Jahren genau zu diesem Gefühl zurückkehren könnt.
+        </p>
+      </article>
+
+      <article class="about-card">
+        <span class="about-card__num">03</span>
+        <h3>Es geht um Menschen</h3>
+        <p>
+          Hinter jedem Bild steckt eine Geschichte, und ich darf ein Teil davon sein. Paare kennenzulernen, zuzuhören und bei einem der wichtigsten Tage ihres Lebens dabei sein zu dürfen, wird für mich nie alltäglich.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Image strip -->
+  <section class="about-strip" aria-label="Momente">
+    <div class="ph" style="background-image: url('<%= image_path('hands.jpg') %>')"><span>Die kleinen Dinge</span></div>
+    <div class="ph" style="background-image: url('<%= image_path('portrait.jpg') %>')"><span>Echte Emotionen</span></div>
+    <div class="ph" style="background-image: url('<%= image_path('location.jpg') %>')"><span>Schöne Orte</span></div>
+  </section>
+
+  <!-- Approach -->
+  <section class="about-approach">
+    <div>
+      <h2>Wie ich arbeite</h2>
+      <p>
+        Ich bin ruhig, unaufdringlich und immer nah genug, um den Moment einzufangen. Keine steifen Posen, kein Stress. Sanfte Anleitung, wenn ihr sie braucht, und Freiraum, wenn nicht.
+      </p>
+      <p>
+        Ich fotografiere nur eine begrenzte Anzahl an Hochzeiten pro Jahr und bearbeite jede Galerie selbst, Bild für Bild. So stelle ich sicher, dass sich jedes Foto nach euch anfühlt.
+      </p>
+    </div>
+    <ul class="about-facts">
+      <li><strong>Sitz</strong> München, weltweit buchbar</li>
+      <li><strong>Stil</strong> Zeitlos, natürlich, lichtdurchflutet</li>
+      <li><strong>Bearbeitung</strong> Von Hand, von mir</li>
+      <li><strong>Antwortzeit</strong> Innerhalb von zwei Tagen</li>
+    </ul>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote">
+    <blockquote>„Die schönsten Fotos sind die, bei denen man vergisst, dass sie gemacht werden.“</blockquote>
+    <cite>Meine Philosophie</cite>
+  </section>
+
+  <!-- Call to action -->
+  <section class="about-cta">
+    <h2>Lasst uns eure Geschichte erzählen</h2>
+    <p>Erzählt mir von eurem Tag, eurer Location und davon, was euch am wichtigsten ist.</p>
+    <%= link_to "EUER DATUM ANFRAGEN", contact_path, class: "btn" %>
+  </section>
+
+</main>
+
+<button id="backToTop" aria-label="Nach oben">↑</button>
+
+<footer>
+  <%= link_to "Julia Geiger", root_path, class: "logo" %>
+  <span>Mit Sitz in München</span>
+  <nav><a href="https://www.instagram.com/julia_geiger_fotografie">Instagram</a> &nbsp; <a href="#">Impressum</a></nav>
+</footer>

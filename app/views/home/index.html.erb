@@ -1,0 +1,113 @@
+<div class="big-picture">
+  <header>
+    <a href="#top" class="logo">Julia Geiger<small>PHOTOGRAPHY</small></a>
+    <nav id="main-nav">
+      <a href="/about">über mich</a>
+      <a href="#">angebot</a>
+      <a href="#">galerie</a>
+      <a href="#">FAQ</a>
+      <a href="/contact">kontakt</a>
+    </nav>
+    <button class="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero ph" style="background-image: url('<%= image_path('picture_main_picture.jpg') %>')">
+      <div class="in">
+        <h1>Eure Liebesgeschichte,<br><em>erzählt mit Licht</em></h1>
+        <p>Zeitlose Hochzeitsfotografie für Paare, die jeden Moment noch einmal fühlen möchten.</p>
+        <a class="btn" href="#contact">EUER DATUM ANFRAGEN</a>
+      </div>
+      <i class="scroll"></i>
+    </section>
+  </main>
+</div>
+
+<button id="backToTop" aria-label="Nach oben">↑</button>
+
+<section class="collage" id="stories" aria-label="Ausgewählte Arbeiten">
+  <div class="collage-col collage-col--left">
+    <div class="block c1">
+      <h2><em>Wie ihr liebt,</em> ist euer Vermächtnis</h2>
+      <p>Eure Hochzeit wird mit künstlerischem Blick, ruhiger Präsenz und echter Freude daran fotografiert, Teil eures Tages zu sein.</p>
+    </div>
+    <div class="ph c3" style="background-image: url('<%= image_path('hands.jpg') %>')"><span>Kuchenanschnitt</span></div>
+  </div>
+  <div class="collage-col collage-col--right">
+    <div class="ph c2" style="background-image: url('<%= image_path('portrait2.jpg') %>')"><span>Porträt</span></div>
+    <div class="ph c4" style="background-image: url('<%= image_path('picture_rain.jpg') %>')"><span>Unterm Traubogen</span></div>
+  </div>
+  <div class="block c5" id="approach">
+    <h2>Von Menschen fotografiert, von Menschen bearbeitet</h2>
+    <p>Ich fotografiere nur eine begrenzte Anzahl an Hochzeiten pro Jahr. So habe ich Zeit für eure Fragen, für unser Kennenlernen und für eine sorgfältige Bearbeitung von Hand.</p>
+    <p>Jede Galerie bearbeite ich selbst, Bild für Bild.</p>
+  </div>
+  <div class="ph c6" style="background-image: url('<%= image_path('back.jpg') %>')"><span>Im Wald</span></div>
+  <div class="ph c7" style="background-image: url('<%= image_path('rings.jpg') %>')"><span>Details</span></div>
+  <div class="ph c8" style="background-image: url('<%= image_path('in_woods.jpg') %>')"><span>Goldene Stunde</span></div>
+  <div class="ph c9" style="background-image: url('<%= image_path('dalmatiner.jpg') %>')"><span>Ringträger</span></div>
+</section>
+
+<section class="quote">
+  <blockquote>„Wir haben vergessen, dass sie da war – und trotzdem hat sie alles eingefangen.“</blockquote>
+  <cite>Sofia &amp; Daniel, Comer See</cite>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Lasst uns über euren Tag sprechen</h2>
+    <p>Erzählt mir von eurem Datum, eurer Location und davon, was euch am wichtigsten ist. Ich antworte innerhalb von zwei Tagen.</p>
+    <%= link_to "KONTAKT AUFNEHMEN", contact_path, class: "btn" %>
+  </div>
+  <div class="ph julia" style="background-image: url('<%= image_path('julia.jpg') %>')"><span>Eure Hochzeitsfotografin</span></div>
+</section>
+
+<footer>
+  <a href="#top" class="logo">Julia Geiger</a>
+  <span>Mit Sitz in München</span>
+  <nav><a href="https://www.instagram.com/julia_geiger_fotografie">Instagram</a> &nbsp; <a href="#">Datenschutz</a> &nbsp; <a href="#">Impressum</a></nav>
+</footer>
+
+
+<script>
+  (function () {
+    var header = document.querySelector('header');
+    var menu = document.querySelector('.menu');
+    var links = document.querySelectorAll('#main-nav a');
+    var btn = document.getElementById('backToTop');
+
+    // Header wird nach dem Hero-Bereich hell und lesbar
+    function onScroll() {
+      if (header) header.classList.toggle('solid', window.scrollY > 80);
+      if (btn) btn.classList.toggle('show', window.scrollY > 300);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Menü auf dem Handy öffnen und schließen
+    function setMenu(open) {
+      if (!header || !menu) return;
+      header.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', open);
+      menu.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    }
+    if (menu) {
+      menu.addEventListener('click', function () {
+        setMenu(!header.classList.contains('open'));
+      });
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
+    });
+
+    // Button to scroll up
+    if (btn) {
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  })();
+</script>
